@@ -2,7 +2,7 @@
 
 Fully local RAG pipeline: upload PDFs, ask questions, nothing leaves your machine.
 
-**Stack:** Ollama (qwen2:0.5b + nomic-embed-text) · Qdrant · n8n
+**Stack:** Ollama (qwen2:0.5b + all-minilm) · Qdrant · n8n
 
 ## Prerequisites
 

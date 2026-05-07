@@ -13,7 +13,7 @@ docker compose up -d
 echo ""
 
 # 2. Wait for models to download
-echo "[2/3] Waiting for Ollama models to download (~2.3 GB first time)..."
+echo "[2/3] Waiting for Ollama models to download (~400 MB first time)..."
 echo "  (run 'docker logs -f rag-ollama-pull' in another terminal to watch progress)"
 while docker ps --filter "name=rag-ollama-pull" --filter "status=running" -q | grep -q .; do
   sleep 5
@@ -26,7 +26,7 @@ echo "[3/3] Creating Qdrant vector collection..."
 sleep 3
 curl -s -X PUT http://localhost:6333/collections/rag_docs \
   -H "Content-Type: application/json" \
-  -d '{"vectors":{"size":768,"distance":"Cosine"}}' | python3 -c "import json,sys; d=json.load(sys.stdin); print('  Done.' if d.get('result') else '  Already exists.')"
+  -d '{"vectors":{"size":384,"distance":"Cosine"}}' | python3 -c "import json,sys; d=json.load(sys.stdin); print('  Done.' if d.get('result') else '  Already exists.')"
 echo ""
 
 echo "=== Ready! ==="

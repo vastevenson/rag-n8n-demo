@@ -25,7 +25,7 @@ services:
     command: >
       -c "
         ollama pull qwen2:0.5b &&
-        ollama pull nomic-embed-text &&
+        ollama pull all-minilm &&
         echo 'Models ready.'
       "
     restart: "no"
